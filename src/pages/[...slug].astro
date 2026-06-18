@@ -9,8 +9,8 @@
  * island. `process.env` is reserved for the SSR Node runtime (U7).
  */
 import type { GetStaticPaths } from 'astro';
-import { resolveComponent } from '../lib/contentTypeMap';
 import { getDeliveryClient } from '../lib/contensis';
+import { resolveComponent } from '../lib/contentTypeMap';
 import { enumerateAllNodes, resolveNode, slugToPath } from '../lib/routing';
 
 export const getStaticPaths = (async () => {

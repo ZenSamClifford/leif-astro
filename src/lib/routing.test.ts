@@ -87,10 +87,7 @@ describe('enumerateAllNodes', () => {
 describe('resolveNode', () => {
   test('returns the node on a hit', async () => {
     const aloe = findNode('/products/plant/aloe-vera');
-    const result = await resolveNode(
-      makeClient({ get: () => aloe }),
-      '/products/plant/aloe-vera',
-    );
+    const result = await resolveNode(makeClient({ get: () => aloe }), '/products/plant/aloe-vera');
     expect(result.found).toBe(true);
     if (result.found) {
       expect(result.node.entry?.sys.contentTypeId).toBe('plant');

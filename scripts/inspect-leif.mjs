@@ -1,7 +1,7 @@
 // One-off live inspection of the leif project (read-only). Not part of the app.
 // - dumps field id/dataType/dataFormat per content type (R19 HTML-field detection)
 // - captures the getRoot tree as a U2 test fixture
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Client } from 'contensis-delivery-api';
 
 const env = Object.fromEntries(

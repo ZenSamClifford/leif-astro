@@ -64,7 +64,9 @@ export function slugToPath(slug: string | undefined): string {
 
 /** True when a Delivery API error represents a missing node (HTTP 404). */
 function isNotFoundError(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && (error as { status?: number }).status === 404;
+  return (
+    typeof error === 'object' && error !== null && (error as { status?: number }).status === 404
+  );
 }
 
 /**

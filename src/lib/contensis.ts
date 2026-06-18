@@ -23,9 +23,7 @@ export function rootUrlForAlias(alias: string): string {
 }
 
 function assertConfig(config: ContensisConfig): void {
-  const missing = (['alias', 'projectId', 'accessToken'] as const).filter(
-    (key) => !config?.[key],
-  );
+  const missing = (['alias', 'projectId', 'accessToken'] as const).filter((key) => !config?.[key]);
   if (missing.length > 0) {
     // Fail loudly: the SDK constructs a half-valid client and fails quietly on bad config.
     throw new Error(

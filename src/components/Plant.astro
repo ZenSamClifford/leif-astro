@@ -17,7 +17,10 @@ const image = entry?.primaryImage;
 // tracked in todo.md — do not switch this to `set:html` without the sanitiser.
 const careAdviceText: string | undefined =
   typeof entry?.careAdvice === 'string'
-    ? entry.careAdvice.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+    ? entry.careAdvice
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
     : undefined;
 ---
 

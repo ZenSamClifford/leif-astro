@@ -12,7 +12,9 @@ const placeholder = 'PlaceholderComponent';
 
 describe('selectComponent', () => {
   test('returns the mapped component for a known content type (R8)', () => {
-    expect(selectComponent(registry, placeholder, 'plant', { strict: true })).toBe('PlantComponent');
+    expect(selectComponent(registry, placeholder, 'plant', { strict: true })).toBe(
+      'PlantComponent',
+    );
     expect(selectComponent(registry, placeholder, 'homepage', { strict: false })).toBe(
       'HomepageComponent',
     );
