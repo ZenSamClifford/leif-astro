@@ -1,0 +1,22 @@
+---
+import type { Node } from 'contensis-delivery-api';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  node: Node;
+}
+
+const { node } = Astro.props;
+const entry = node.entry;
+const hero = entry?.heroImage;
+---
+
+<BaseLayout
+  title={entry?.pageMetadata?.metaTitle ?? entry?.entryTitle ?? node.displayName}
+  description={entry?.pageMetadata?.metaDescription ?? entry?.entryDescription}
+>
+  <h1>{entry?.entryTitle ?? entry?.title}</h1>
+  {entry?.summary && <p>{entry.summary}</p>}
+  {hero?.asset?.sys?.uri && <img src={hero.asset.sys.uri} alt={hero.altText ?? ''} />}
+  {entry?.buttonLabel && <p><a>{entry.buttonLabel}</a></p>}
+</BaseLayout>

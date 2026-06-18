@@ -1,0 +1,32 @@
+---
+import type { Node } from 'contensis-delivery-api';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * A listing node: renders its child blogPost nodes (available in the tree response when
+ * resolved at depth >= 1), not a single leaf page. (R9, AE3)
+ */
+interface Props {
+  node: Node;
+}
+
+const { node } = Astro.props;
+const entry = node.entry;
+const posts = node.children ?? [];
+---
+
+<BaseLayout
+  title={entry?.pageMetadata?.metaTitle ?? entry?.entryTitle ?? node.displayName}
+  description={entry?.pageMetadata?.metaDescription ?? entry?.entryDescription}
+>
+  <h1>{entry?.entryTitle ?? entry?.title}</h1>
+  <ul>
+    {
+      posts.map((post) => (
+        <li>
+          <a href={post.path}>{post.displayName}</a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

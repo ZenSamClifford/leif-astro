@@ -1,0 +1,36 @@
+---
+import type { Node } from 'contensis-delivery-api';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * skeletonPage entries are metadata-only (title, pageMetadata; verified — no body). When the
+ * node has children it renders a listing of them (e.g. /products); a zero-child app shell
+ * (/basket, /checkout) renders the metadata only. (R9)
+ */
+interface Props {
+  node: Node;
+}
+
+const { node } = Astro.props;
+const entry = node.entry;
+const children = node.children ?? [];
+---
+
+<BaseLayout
+  title={entry?.pageMetadata?.metaTitle ?? entry?.entryTitle ?? node.displayName}
+  description={entry?.pageMetadata?.metaDescription ?? entry?.entryDescription}
+>
+  <h1>{entry?.entryTitle ?? entry?.title}</h1>
+  {entry?.entryDescription && <p>{entry.entryDescription}</p>}
+  {
+    children.length > 0 && (
+      <ul>
+        {children.map((child) => (
+          <li>
+            <a href={child.path}>{child.displayName}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

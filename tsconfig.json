@@ -1,5 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  // Test files are run and type-resolved by `bun test` (which owns `bun:test`);
+  // `astro check` covers shipping source only.
+  "exclude": ["dist", "src/**/*.test.ts", "scripts"]
 }

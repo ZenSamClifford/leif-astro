@@ -1,0 +1,25 @@
+---
+import type { Node } from 'contensis-delivery-api';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  node: Node;
+}
+
+const { node } = Astro.props;
+const entry = node.entry;
+const hero = entry?.heroImage;
+---
+
+<BaseLayout
+  title={entry?.pageMetadata?.metaTitle ?? entry?.entryTitle ?? node.displayName}
+  description={entry?.pageMetadata?.metaDescription ?? entry?.entryDescription}
+>
+  <article>
+    <h1>{entry?.entryTitle ?? entry?.title}</h1>
+    {hero?.asset?.sys?.uri && <img src={hero.asset.sys.uri} alt={hero.altText ?? ''} />}
+    {entry?.leadParagraph && <p>{entry.leadParagraph}</p>}
+    {/* bodyContent is a composer (objectArray/field) — rich block rendering is out of
+        scope for the routing reference; see todo.md (HTML/rich-text follow-up). */}
+  </article>
+</BaseLayout>

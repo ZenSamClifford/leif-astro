@@ -1,0 +1,14 @@
+---
+/**
+ * Static 404 page (R11). A path with no matching node is not generated, so Astro serves this
+ * page for unknown URLs rather than a 500 or a blank render.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <section>
+    <h1>Page not found</h1>
+    <p>Sorry, we couldn't find that page. <a href="/">Return to the homepage.</a></p>
+  </section>
+</BaseLayout>
