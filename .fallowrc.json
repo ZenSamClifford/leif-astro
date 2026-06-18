@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+
+  // Entry points are auto-detected by fallow's built-in Astro plugin
+  // (astro.config.mjs + every file under src/pages/). Do not hand-list
+  // src/index.* / src/main.* here — those files do not exist in an Astro
+  // app and listing them would only mask real dead code.
+
+  "ignoreDependencies": [
+    // `astro` is the framework itself: imported by astro.config.mjs and
+    // invoked by the dev/build/preview package.json scripts. Fallow's
+    // test-only-dependency heuristic misfires because its sole *import* site
+    // is the config file, so it suggests moving it to devDependencies. It is
+    // kept in `dependencies` per the canonical Astro layout — suppress the
+    // false positive rather than relocate a runtime/build dependency.
+    "astro"
+  ],
+
+  "duplicates": {
+    // Hide pair-only clones; focus on widespread copy-paste worth
+    // refactoring. Lower to 2 to report every duplicate pair.
+    "minOccurrences": 3
+  },
+
+  // Severity policy: fallow defaults are the chosen policy. Health thresholds
+  // stay at defaults (cyclomatic 20, cognitive 15, CRAP 30) — the repo has
+  // zero functions above them today, so no widening is needed or justified.
+  "rules": {}
+}
