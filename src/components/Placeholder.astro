@@ -1,0 +1,27 @@
+---
+import type { Node } from 'contensis-delivery-api';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * Documented fallback for a content type with no registry entry, rendered only on the lenient
+ * (publish-rebuild) arm so editorial publishing is never frozen by one new type (R10). It must
+ * be visibly non-blank and name the unmapped type. In strict (dev/CI) mode the build fails
+ * instead of reaching this component.
+ */
+interface Props {
+  node: Node;
+}
+
+const { node } = Astro.props;
+const contentTypeId = node.entry?.sys.contentTypeId ?? 'unknown';
+---
+
+<BaseLayout title={`Unmapped content type: ${contentTypeId}`}>
+  <section>
+    <h1>This page is not yet available</h1>
+    <p>
+      The content type <code>{contentTypeId}</code> at <code>{node.path}</code> has no component
+      mapping. Add it to <code>src/lib/contentTypeMap.ts</code> to render it.
+    </p>
+  </section>
+</BaseLayout>
