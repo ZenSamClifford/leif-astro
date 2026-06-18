@@ -68,6 +68,15 @@ manifest against Contensis Blocks docs / a real `contensis push block` when the 
 Trigger: the second/third adopting repo, or the first routing bug found in a copy. Then lift
 `contensis.ts` + `routing.ts` (+ `resolveComponent.ts`) into `@zengenti/contensis-astro`.
 
+## Biome is installed but unconfigured
+
+`@biomejs/biome` is a devDependency but there is no `biome.json` and no lint/format script. Run with
+defaults, Biome wants tabs + double-quotes (not what this repo is written in) and reports false
+"unused import/variable" errors in `.astro` files (it parses frontmatter but not template usage —
+applying its fixes would delete used imports). Decide a project Biome config (e.g. `indentStyle:
+space`, `quoteStyle: single` to match the current code) and wire a `lint`/`format` script, or remove
+Biome if it isn't going to be used. Until then, rely on `bun astro check` + `bun test`.
+
 ## Tidy: stale `CLAUDE.md` line
 
 `CLAUDE.md` says "There is no test runner or linter configured yet" — Biome (linter) and `bun test`
