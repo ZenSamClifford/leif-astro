@@ -12,6 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.7"
+    "astro": "^6.4.7",
+    "contensis-delivery-api": "^1.6.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.0"
   }
 }
