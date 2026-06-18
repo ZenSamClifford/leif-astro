@@ -32,7 +32,11 @@ export interface NodeDescriptor {
 export interface ResolveOptions {
   /** Tree depth — leaf pages need `0`; listing/container pages need `>= 1` to populate `children`. */
   depth?: number;
-  /** Entry fields to fetch. Omit for all fields; scope per component to minimise payload (R19). */
+  /**
+   * Entry fields to fetch. Defaults to all fields (`['*']`) — `getRoot`/`get` return entries with
+   * only `sys` otherwise. Scope per component to minimise the payload and the HTML surface (R19);
+   * see todo.md for the field-limiting follow-up.
+   */
   entryFields?: string[];
   /** How deep to resolve linked entries/assets (images, related content). */
   entryLinkDepth?: number;
@@ -43,6 +47,8 @@ export type ResolveResult = { found: true; node: Node } | { found: false; status
 
 const DEFAULT_RESOLVE_DEPTH = 0;
 const DEFAULT_RESOLVE_LINK_DEPTH = 1;
+/** Without this, `nodes.get` hydrates only `entry.sys` and components have no fields to render. */
+const DEFAULT_ENTRY_FIELDS = ['*'];
 
 /** Path → Astro rest-param slug. `/` → `undefined`; `/a/b` → `a/b`. */
 export function pathToSlug(path: string): string | undefined {
@@ -112,7 +118,7 @@ export async function resolveNode(
     const node = await client.nodes.get({
       path,
       depth: opts.depth ?? DEFAULT_RESOLVE_DEPTH,
-      entryFields: opts.entryFields,
+      entryFields: opts.entryFields ?? DEFAULT_ENTRY_FIELDS,
       entryLinkDepth: opts.entryLinkDepth ?? DEFAULT_RESOLVE_LINK_DEPTH,
     });
     return { found: true, node };

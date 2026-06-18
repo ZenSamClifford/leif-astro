@@ -116,6 +116,18 @@ describe('resolveNode', () => {
     await expect(resolveNode(client, '/anything')).rejects.toThrow('Server Error');
   });
 
+  test('defaults entryFields to ["*"] so entries arrive hydrated, not sys-only', async () => {
+    const node = findNode('/about');
+    const client = makeClient({ get: () => node });
+    await resolveNode(client, '/about');
+    expect(client.nodes.get).toHaveBeenCalledWith({
+      path: '/about',
+      depth: 0,
+      entryFields: ['*'],
+      entryLinkDepth: 1,
+    });
+  });
+
   test('passes depth / entryFields / entryLinkDepth through to nodes.get', async () => {
     const node = findNode('/blog');
     const client = makeClient({ get: () => node });
