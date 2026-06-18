@@ -27,7 +27,7 @@ const children = node.children ?? [];
       <ul>
         {children.map((child) => (
           <li>
-            <a href={child.path}>{child.entry?.entryTitle ?? child.displayName}</a>
+            <a href={child.path}>{child.displayName}</a>
           </li>
         ))}
       </ul>

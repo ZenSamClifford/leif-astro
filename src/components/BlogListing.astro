@@ -24,7 +24,7 @@ const posts = node.children ?? [];
     {
       posts.map((post) => (
         <li>
-          <a href={post.path}>{post.entry?.entryTitle ?? post.displayName}</a>
+          <a href={post.path}>{post.displayName}</a>
         </li>
       ))
     }

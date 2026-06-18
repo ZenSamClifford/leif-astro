@@ -1,0 +1,50 @@
+---
+/**
+ * Catch-all route shell — the Astro-specific seam (R15). Everything framework-agnostic lives in
+ * src/lib; this file only reads env and wires Astro's getStaticPaths to the routing core.
+ *
+ * Env (R12): config is resolved from `import.meta.env`, which Astro/Vite populates server-side in
+ * BOTH `astro dev` and `astro build` (unlike `process.env`, which Astro fills from .env only at
+ * build). All values stay build/server-side — never PUBLIC_-prefixed, never passed into a client:*
+ * island. `process.env` is reserved for the SSR Node runtime (U7).
+ */
+import type { GetStaticPaths } from 'astro';
+import { resolveComponent } from '../lib/contentTypeMap';
+import { getDeliveryClient } from '../lib/contensis';
+import { enumerateAllNodes, resolveNode, slugToPath } from '../lib/routing';
+
+export const getStaticPaths = (async () => {
+  // Everything getStaticPaths needs is declared inline: Astro hoists this function into its own
+  // scope carrying only module imports, so frontmatter locals (consts, helpers) are dropped.
+
+  // import.meta.env is the env seam (R12) — populated server-side in both dev and build.
+  const client = getDeliveryClient({
+    alias: import.meta.env.ALIAS,
+    projectId: import.meta.env.PROJECT,
+    accessToken: import.meta.env.ACCESS_TOKEN,
+  });
+  const descriptors = await enumerateAllNodes(client);
+
+  const pages = await Promise.all(
+    descriptors.map(async ({ slug }) => {
+      // Depth 1 so listing/container nodes (blogListing, skeletonPage with children) carry
+      // node.children; harmless for leaves. resolveNode is the contract both modes share (U7).
+      const result = await resolveNode(client, slugToPath(slug), { depth: 1 });
+      // Defensive: a path enumerated from the canonical set should always resolve. Skip rather
+      // than fail the whole build if the tree changed between enumerate and resolve.
+      return result.found ? { params: { slug }, props: { node: result.node } } : null;
+    }),
+  );
+
+  return pages.filter((page) => page !== null);
+}) satisfies GetStaticPaths;
+
+// Strict by default (R10): an unset flag fails safe toward loud, never silent placeholders.
+const strict = import.meta.env.CONTENSIS_ROUTING_STRICT !== 'false';
+
+const { node } = Astro.props;
+const contentTypeId = node.entry?.sys.contentTypeId ?? '';
+const Component = resolveComponent(contentTypeId, { strict });
+---
+
+<Component node={node} />
